@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演化博弈与复杂系统课题组 · EvoGame & Complex Systems Group</title>
+<meta name="description" content="演化博弈论、合作演化、网络博弈与复杂系统课题组门户网站：概述、成员、文献解读、阅读笔记、入门资料、期刊导航与文献追踪查询。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<!-- 百度统计预留位：注册百度统计后，将官方 hm.js 脚本代码粘贴到此处即可接入后台访客看板（当前页面底部计数走公开统计接口） -->
+<!-- <script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?你的站点ID";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script> -->
+<style>
+:root{
+  --c-indigo:#2b3a8f; --c-indigo-2:#4658c4; --c-blue:#1f7fb8; --c-cyan:#22a6b3;
+  --c-green:#27ae60; --c-orange:#e67e22; --c-purple:#8e44ad; --c-rose:#d6336c;
+  --c-ink:#1c2333; --c-ink-soft:#4a5468; --c-paper:#f7f8fc; --c-card:#ffffff; --c-line:#e3e8f4;
+  --shadow:0 10px 30px rgba(43,58,143,.12); --shadow-soft:0 4px 16px rgba(43,58,143,.08);
+  --radius:18px; --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--c-ink);background:var(--c-paper);line-height:1.75;overflow-x:hidden;
+}
+a{color:var(--c-indigo-2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+section{padding:64px 0;position:relative}
+h2.sec-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--c-indigo);letter-spacing:.5px;margin-bottom:8px}
+.sec-sub{color:var(--c-ink-soft);margin-bottom:30px;max-width:780px}
+.tag{display:inline-block;font-size:.74rem;padding:2px 10px;border-radius:999px;background:#eef1fb;color:var(--c-indigo-2);margin:2px 4px 2px 0}
+
+/* 背景层：粒子画布 + 矩阵纹理 + 博弈/复杂系统/绿色发展水印 */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(43,58,143,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,58,143,.05) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);}
+.deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.deco span{position:absolute;opacity:.07;font-size:2.6rem;user-select:none}
+main,header.site-header,footer{position:relative;z-index:1}
+
+/* 导航 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--c-line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .logo{width:40px;height:40px;flex:0 0 40px}
+.brand .name{font-weight:900;font-size:1.02rem;color:var(--c-indigo);line-height:1.2}
+.brand .name small{display:block;font-weight:500;font-size:.68rem;color:var(--c-ink-soft);letter-spacing:.5px}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:block;padding:8px 13px;border-radius:10px;color:var(--c-ink-soft);font-size:.9rem;font-weight:500}
+.nav-links a:hover{background:#eef1fb;color:var(--c-indigo);text-decoration:none}
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:10px}
+.burger span{display:block;width:22px;height:2px;background:var(--c-indigo);margin:5px auto;border-radius:2px}
+
+/* Hero */
+.hero{padding:60px 0 40px;text-align:center}
+.hero .logo-big{width:92px;height:92px;margin:0 auto 18px;filter:drop-shadow(0 8px 20px rgba(43,58,143,.25))}
+.hero h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(1.7rem,4.4vw,2.8rem);letter-spacing:1px;margin-bottom:18px}
+.hero h1 .w1{color:var(--c-indigo)}
+.hero h1 .w2{color:var(--c-green)}
+.hero h1 .w3{color:var(--c-purple)}
+.hero h1 .dot{color:var(--c-ink-soft);font-weight:400;margin:0 .15em}
+.hero .lead{color:var(--c-ink-soft);max-width:860px;margin:0 auto 18px;font-size:clamp(.95rem,1.6vw,1.05rem);text-align:justify;background:linear-gradient(135deg,rgba(238,241,251,.7),rgba(232,246,238,.55));border:1px solid var(--c-line);border-radius:var(--radius);padding:20px 24px;line-height:1.9}
+.hero .lead .hl{border-radius:6px;padding:0 3px;font-weight:700}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:700;font-size:.92rem;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--c-indigo),var(--c-indigo-2));color:#fff;box-shadow:var(--shadow-soft)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--c-indigo);border-color:var(--c-line)}
+.btn-ghost:hover{border-color:var(--c-indigo-2);text-decoration:none}
+.hero-meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--c-ink-soft);font-size:.86rem}
+.hero-meta b{color:var(--c-indigo)}
+/* 卡通博弈场景 */
+.cartoon{max-width:560px;margin:26px auto 0}
+.cartoon svg{width:100%;height:auto}
+
+/* 卡片网格 */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.card{background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-soft);transition:.22s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.card h3{font-size:1.05rem;color:var(--c-indigo);margin-bottom:8px}
+.card p{color:var(--c-ink-soft);font-size:.92rem}
+.icon-chip{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.chip-indigo{background:#eef1fb;color:var(--c-indigo)}
+.chip-cyan{background:#e6f6f8;color:var(--c-cyan)}
+.chip-green{background:#e8f6ee;color:var(--c-green)}
+.chip-orange{background:#fdf0e2;color:var(--c-orange)}
+.chip-purple{background:#f3eaf8;color:var(--c-purple)}
+.chip-rose{background:#fbe9f0;color:var(--c-rose)}
+
+/* 成员 */
+.member{text-align:center}
+.avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.9rem;color:#fff;box-shadow:var(--shadow-soft);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.member .role{font-size:.78rem;color:var(--c-cyan);font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+.member .bio{font-size:.86rem;color:var(--c-ink-soft)}
+.member .contact{margin-top:10px;font-size:.8rem;color:var(--c-ink-soft)}
+
+/* 三大板块入口：标题 + 加长箭头 + 点击提示 + 圆圈图标链接 */
+.entry-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.entry-head .entry-side{display:flex;align-items:center;gap:12px;position:relative}
+.entry-arrow-wrap{flex:1;min-width:70px;display:flex;align-items:center}
+.entry-arrow-wrap svg{width:100%;height:26px;overflow:visible}
+.entry-arrow-line{stroke:var(--c-indigo-2);stroke-width:4;stroke-linecap:round;stroke-dasharray:14 10;animation:arrowDash 1.4s linear infinite}
+@keyframes arrowDash{to{stroke-dashoffset:-24}}
+.entry-arrow-head{fill:var(--c-indigo-2)}
+/* 点击提示气泡 */
+.click-tip{position:absolute;top:-14px;right:74px;background:var(--c-rose);color:#fff;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;animation:tipPulse 1.4s ease-in-out infinite}
+.click-tip::after{content:"";position:absolute;right:14px;bottom:-5px;border:6px solid transparent;border-top-color:var(--c-rose);border-bottom:0}
+@keyframes tipPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.circle-link{position:relative;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:linear-gradient(135deg,var(--c-indigo),var(--c-indigo-2));color:#fff;box-shadow:var(--shadow-soft);transition:.2s;text-decoration:none}
+.circle-link:hover{transform:scale(1.08);text-decoration:none}
+/* 手指覆盖在圆圈图标上，指向圆心 */
+.entry-finger{position:absolute;right:14px;font-size:1.5rem;line-height:1;z-index:2;animation:pointTap 1.4s ease-in-out infinite;transform-origin:bottom center;pointer-events:none}
+@keyframes pointTap{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-6px,4px) scale(1.1)}60%{transform:translate(-3px,2px) scale(1.05)}}
+@media (max-width:600px){.entry-arrow-wrap{min-width:40px}.entry-finger{font-size:1.2rem}.click-tip{right:58px;font-size:.72rem}}
+
+/* 简介关键词高亮 */
+.about-p{font-size:1.02rem;text-align:justify;color:var(--c-ink);margin-top:14px;line-height:1.85}
+.about-p:first-of-type{margin-top:0}
+.hl{font-weight:700;border-radius:6px;padding:0 3px}
+.hl-1{color:var(--c-indigo);background:#eef1fb}
+.hl-2{color:var(--c-green);background:#e8f6ee}
+.hl-3{color:var(--c-orange);background:#fdf0e2}
+.hl-4{color:var(--c-purple);background:#f3eaf8}
+.hl-5{color:var(--c-cyan);background:#e6f6f8}
+
+/* 卡通场景动画：囚徒困境四状态轮转 + 公共物品投入-累积-分红循环（6s） */
+/* 囚徒困境：A 先合作后背叛；B 合作/背叛交替 */
+@keyframes pfA{0%,49.99%{fill:var(--c-green)}50%,100%{fill:var(--c-rose)}}
+@keyframes pfB{0%,24.99%{fill:var(--c-green)}25%,49.99%{fill:var(--c-rose)}50%,74.99%{fill:var(--c-green)}75%,100%{fill:var(--c-rose)}}
+@keyframes tagAC{0%,49.99%{opacity:1}50%,100%{opacity:0}}
+@keyframes tagAD{0%,49.99%{opacity:0}50%,100%{opacity:1}}
+@keyframes tagBC{0%,24.99%,50%,74.99%{opacity:1}25%,49.99%,75%,100%{opacity:0}}
+@keyframes tagBD{0%,24.99%,50%,74.99%{opacity:0}25%,49.99%,75%,100%{opacity:1}}
+@keyframes lnCC{0%,24.99%{opacity:.85}25%,100%{opacity:0}}
+@keyframes lnMix{0%,24.99%,75%,100%{opacity:0}25%,74.99%{opacity:.8}}
+@keyframes lnDD{0%,74.99%{opacity:0}75%,100%{opacity:.75}}
+@keyframes smA{0%,49.99%{opacity:1}50%,100%{opacity:0}}
+@keyframes fmA{0%,49.99%{opacity:0}50%,100%{opacity:1}}
+@keyframes smB{0%,24.99%,50%,74.99%{opacity:1}25%,49.99%,75%,100%{opacity:0}}
+@keyframes fmB{0%,24.99%,50%,74.99%{opacity:0}25%,49.99%,75%,100%{opacity:1}}
+.face-a{animation:pfA 6s ease-in-out infinite}
+.face-b{animation:pfB 6s ease-in-out infinite}
+.tag-a-c{animation:tagAC 6s step-end infinite}
+.tag-a-d{animation:tagAD 6s step-end infinite}
+.tag-b-c{animation:tagBC 6s step-end infinite}
+.tag-b-d{animation:tagBD 6s step-end infinite}
+.ln-cc{animation:lnCC 6s ease-in-out infinite}
+.ln-mix{animation:lnMix 6s ease-in-out infinite}
+.ln-dd{animation:lnDD 6s ease-in-out infinite}
+.sm-a{animation:smA 6s step-end infinite}
+.fm-a{animation:fmA 6s step-end infinite}
+.sm-b{animation:smB 6s step-end infinite}
+.fm-b{animation:fmB 6s step-end infinite}
+
+/* 公共物品博弈：JS 驱动随机策略轮次（投入 → 累积增益 → 分红返还） */
+@keyframes poolGrow{0%{transform:scale(.92);opacity:.2}30%{transform:scale(1);opacity:.28}60%{transform:scale(1.18);opacity:.38}80%{transform:scale(1.1);opacity:.3}100%{transform:scale(.92);opacity:.2}}
+.pool-grow{transform-origin:420px 150px;animation:poolGrow 6s ease-in-out infinite}
+.pg-player{transition:opacity .4s}
+.pg-player .pg-head,.pg-player .pg-body{transition:fill .4s}
+.pg-player .pg-mouth{transition:d .4s}
+.pg-coin{transition:transform 1.6s ease-in-out,opacity .4s}
+.pg-arrow{transition:opacity .4s}
+.pg-bonus{transition:opacity .5s,transform .5s;transform-origin:420px 150px}
+
+/* 关键词标签 */
+.kw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;background:#fff;border:1px solid var(--c-line);border-radius:999px;padding:7px 13px;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--c-indigo-2)}
+.chk.active{background:#eef1fb;border-color:var(--c-indigo-2);color:var(--c-indigo);font-weight:600}
+.chk .en{font-size:.72rem;color:var(--c-ink-soft);font-weight:400}
+.chk.active .en{color:var(--c-indigo-2)}
+
+/* 期刊导航 */
+.journal{display:flex;flex-direction:column;gap:8px}
+.journal .j-name{font-weight:900;font-size:1.05rem;color:var(--c-ink);line-height:1.4}
+.journal .j-abbr{font-size:.8rem;color:var(--c-ink-soft);font-weight:500}
+.journal .j-desc{font-size:.83rem;color:var(--c-ink-soft)}
+.journal .j-link{margin-top:6px;font-weight:700;font-size:.86rem}
+.j-color-1{border-top:4px solid var(--c-green)}
+.j-color-2{border-top:4px solid var(--c-blue)}
+.j-color-3{border-top:4px solid var(--c-rose)}
+.j-color-4{border-top:4px solid var(--c-purple)}
+.j-color-5{border-top:4px solid var(--c-orange)}
+.j-color-6{border-top:4px solid var(--c-indigo)}
+
+/* 检索面板 */
+.rec-panel{background:linear-gradient(135deg,#fff,#f3f6ff);border:1px solid var(--c-line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-soft)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.control label{display:block;font-size:.8rem;font-weight:700;color:var(--c-ink-soft);margin-bottom:6px}
+.control select,.control input{width:100%;padding:10px 12px;border:1px solid var(--c-line);border-radius:12px;font-size:.92rem;font-family:inherit;background:#fff;color:var(--c-ink)}
+.control select:focus,.control input:focus{outline:none;border-color:var(--c-indigo-2)}
+.control-row-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.controls .year-box{display:none}
+.controls .year-box.show{display:block}
+.rec-results{margin-top:18px;display:grid;gap:16px}
+.rec-empty{color:var(--c-ink-soft);font-size:.9rem;padding:14px 0}
+.source-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.source-links .btn{font-size:.82rem;padding:9px 15px}
+.loading{display:flex;align-items:center;gap:12px;color:var(--c-ink-soft);font-size:.92rem;padding:18px 0}
+.spinner{width:22px;height:22px;border:3px solid #dfe6f7;border-top-color:var(--c-indigo-2);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status-line{font-size:.84rem;color:var(--c-ink-soft);margin-top:10px}
+.paper{display:flex;flex-direction:column;gap:10px}
+.paper .p-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.paper .p-title{font-weight:700;color:var(--c-ink);font-size:1rem;line-height:1.5}
+.paper .p-meta{font-size:.83rem;color:var(--c-ink-soft)}
+.paper .p-meta .venue{color:var(--c-indigo-2);font-weight:600}
+.paper .p-type{margin-left:6px;font-size:.72rem;color:var(--c-indigo-2);background:#eef1fb;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.paper .p-link{margin-top:2px;font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.paper .doi{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;color:var(--c-ink-soft)}
+.paper .p-date{font-size:.78rem;color:#fff;background:var(--c-cyan);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.lang-toggle{display:inline-flex;gap:6px;background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:4px}
+.lang-btn{padding:7px 14px;font-size:.82rem;border:0;background:transparent;color:var(--c-ink-soft);border-radius:9px;cursor:pointer}
+.lang-btn.active{background:linear-gradient(135deg,var(--c-indigo),var(--c-indigo-2));color:#fff}
+.p-abstract{font-size:.84rem;color:var(--c-ink-soft);line-height:1.7;background:#f7f9ff;border-left:3px solid var(--c-cyan);border-radius:0 10px 10px 0;padding:10px 13px}
+.p-abstract .abs-label{font-weight:700;color:var(--c-cyan);margin-right:4px}
+
+.note-tip{font-size:.8rem;color:var(--c-ink-soft);background:#fff8ec;border:1px dashed var(--c-orange);border-radius:12px;padding:12px 16px;margin-top:18px}
+
+/* 课题组动态新闻（垂直无缝滚动） */
+.news-section{padding:26px 0 10px}
+.news-panel{background:linear-gradient(135deg,#eef1fb 0%,#e6f6f8 55%,#e8f6ee 100%);border:1px solid var(--c-line);border-radius:var(--radius);box-shadow:var(--shadow-soft);overflow:hidden}
+.news-head{display:flex;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--c-line);background:linear-gradient(90deg,rgba(43,58,143,.08),rgba(34,166,179,.1),rgba(39,174,96,.08))}
+.news-head .news-horn{font-size:1.4rem;animation:hornWave 1.8s ease-in-out infinite;display:inline-block}
+.news-head .news-horn-r{animation-delay:.9s}
+@keyframes hornWave{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.news-head .dot-live{width:10px;height:10px;border-radius:50%;background:var(--c-green);animation:livePulse 1.4s infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(39,174,96,.5)}50%{box-shadow:0 0 0 6px rgba(39,174,96,0)}}
+.news-head h2{flex:1;text-align:center;font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.2rem;color:var(--c-indigo)}
+.news-scroll{height:280px;overflow:hidden;position:relative}
+.news-scroll:hover .news-track{animation-play-state:paused}
+.news-track{animation:newsScroll 28s linear infinite}
+@keyframes newsScroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.news-item{display:flex;gap:14px;padding:15px 22px;border-bottom:1px dashed var(--c-line);align-items:flex-start}
+.news-date{flex:0 0 80px;font-size:.78rem;font-weight:700;color:var(--c-ink-soft);padding-top:2px}
+.news-body{flex:1}
+.news-tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-right:8px}
+.tag-paper{background:#eef1fb;color:var(--c-indigo-2)}
+.tag-talk{background:#e6f6f8;color:var(--c-cyan)}
+.tag-event{background:#fdf0e2;color:var(--c-orange)}
+.tag-notice{background:#f3eaf8;color:var(--c-purple)}
+.news-title{font-weight:700;color:var(--c-ink);font-size:.95rem}
+.news-desc{font-size:.84rem;color:var(--c-ink-soft);margin-top:3px}
+.news-link{font-size:.82rem;font-weight:700;margin-left:6px}
+@media (max-width:600px){.news-scroll{height:240px}.news-date{flex:0 0 64px}}
+
+/* 浏览量电子屏（浅色淡背景） */
+.view-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:0}
+.view-screen{background:linear-gradient(135deg,#eef3fb,#e3ecf9);border:1px solid #d4dff2;border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(43,58,143,.08)}
+.view-screen .label{color:var(--c-indigo-2);font-size:.82rem;font-weight:700}
+.view-digits{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:900;font-size:1.5rem;color:var(--c-indigo);letter-spacing:2px}
+.view-hint{font-size:.78rem;color:var(--c-ink-soft)}
+footer{border-top:1px solid var(--c-line);background:#fff;padding:34px 0;margin-top:30px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--c-ink-soft);font-size:.86rem}
+.foot>div{min-width:200px}
+.foot b{color:var(--c-indigo)}
+
+@media (max-width:900px){
+  .nav-links{position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:12px 18px;gap:6px;border-bottom:1px solid var(--c-line);box-shadow:var(--shadow-soft);display:none}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  section{padding:46px 0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero{padding:36px 0 24px}
+  .card{padding:20px}
+  .controls{grid-template-columns:1fr}
+  .entry-head{gap:12px}
+  .foot{flex-direction:column;align-items:flex-start;gap:16px}
+  .foot>div{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="bg-grid"></div>
+<div class="deco" id="deco"></div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" aria-label="课题组图标">
+        <circle cx="12" cy="14" r="6" fill="#2b3a8f"/>
+        <circle cx="36" cy="12" r="6" fill="#22a6b3"/>
+        <circle cx="24" cy="34" r="7" fill="#e67e22"/>
+        <path d="M17 16 31 13M16 19 21 28M33 18 28 28" stroke="#4a5468" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="12" cy="14" r="2" fill="#fff"/><circle cx="36" cy="12" r="2" fill="#fff"/>
+      </svg>
+      <div class="name">演化博弈与复杂系统课题组<small>EvoGame &amp; Complex Systems Group</small></div>
+    </div>
+    <button class="burger" id="burger" aria-label="菜单"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#news">课题组动态</a></li>
+      <li><a href="#about">课题组简介</a></li>
+      <li><a href="#members">成员</a></li>
+      <li><a href="#interprets">文献解读</a></li>
+      <li><a href="#notes">阅读笔记</a></li>
+      <li><a href="#resources">入门资料</a></li>
+      <li><a href="#meetings">组会记录</a></li>
+      <li><a href="#journals">期刊导航</a></li>
+      <li><a href="#tracker">文献追踪查询</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ 课题组动态（置顶滚动窗口） ============ -->
+<section id="news" class="news-section">
+  <div class="wrap">
+    <div class="news-panel">
+      <div class="news-head">
+        <span class="news-horn">📢</span>
+        <span class="dot-live"></span>
+        <h2>最新动态 · Latest Updates</h2>
+        <span class="news-horn news-horn-r">📢</span>
+      </div>
+      <div class="news-scroll">
+        <div class="news-track" id="newsTrack"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Hero：概述 + 卡通博弈场景 ============ -->
+<section class="hero">
+  <div class="wrap">
+    <svg class="logo-big" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="12" cy="14" r="6" fill="#2b3a8f"/><circle cx="36" cy="12" r="6" fill="#22a6b3"/><circle cx="24" cy="34" r="7" fill="#e67e22"/>
+      <path d="M17 16 31 13M16 19 21 28M33 18 28 28" stroke="#4a5468" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="12" cy="14" r="2" fill="#fff"/><circle cx="36" cy="12" r="2" fill="#fff"/>
+    </svg>
+    <h1><span class="w1">演化博弈论</span><span class="dot">·</span><span class="w2">合作演化</span><span class="dot">·</span><span class="w3">复杂系统</span></h1>
+    <p class="lead">
+      <span class="hl hl-1">演化博弈论</span>（Evolutionary Game Theory）是经典博弈论与生物演化思想相结合的交叉理论：它不再假设参与者是完全理性的最优决策者，而是把策略看作可遗传、可模仿、可更新的行为类型，
+      研究在反复互动与<span class="hl hl-5">自然选择</span>（或社会学习）的作用下，何种策略能够在种群中稳定存在、扩散或消亡。其核心概念包括<span class="hl hl-1">演化稳定策略（ESS）</span>、<span class="hl hl-1">复制者动态</span>、随机更新过程、固定概率与策略共生共存，
+      经典模型覆盖<span class="hl hl-2">囚徒困境</span>、鹰鸽博弈、猎鹿博弈、<span class="hl hl-2">公共品博弈</span>与协调博弈等。
+    </p>
+    <p class="lead">
+      今天，演化博弈已从生物行为研究拓展到大量社会与工程场景：在经济学中用于解释市场竞争、<span class="hl hl-2">合作</span>与定价；在社会学与行为科学中用于刻画<span class="hl hl-4">互惠</span>、<span class="hl hl-4">声誉</span>、惩罚与群体规范；
+      在复杂系统与网络科学中用于分析网络拓扑、空间集聚与策略共演化；在环境与能源领域，被广泛用于企业减排、政府监管、碳交易、<span class="hl hl-3">绿色技术扩散</span>与公共资源治理；
+      在人工智能与多智能体系统中，则用于研究智能体之间的合作、协商与策略学习。本课题组正是沿着“理论建模—数值仿真—现实应用”这一路线，探索策略互动背后的普遍规律。
+    </p>
+    <div class="cartoon" aria-label="卡通博弈场景：囚徒困境与公共物品博弈，合作与背叛策略动态演化">
+      <svg viewBox="0 0 560 300" fill="none">
+        <line x1="280" y1="26" x2="280" y2="286" stroke="#dfe6f7" stroke-width="2" stroke-dasharray="7 7"/>
+
+        <!-- 左：囚徒困境（JS 驱动四状态轮转，实时显示策略与收益） -->
+        <text x="132" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#2b3a8f">囚徒困境 Prisoner's Dilemma</text>
+        <text x="132" y="45" text-anchor="middle" font-size="12.5" fill="#4a5468">👮 分别审讯：沉默 = 合作(C)，认罪 = 背叛(D)</text>
+
+        <!-- 连线：双合作 / 混合 / 双背叛（JS 控制显隐） -->
+        <line id="pdLineCc" x1="106" y1="96" x2="174" y2="96" stroke="#27ae60" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+        <line id="pdLineMix" x1="106" y1="96" x2="174" y2="96" stroke="#e67e22" stroke-width="3" stroke-linecap="round" opacity="0"/>
+        <line id="pdLineDd" x1="106" y1="96" x2="174" y2="96" stroke="#d6336c" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" opacity="0"/>
+
+        <!-- 参与者 A -->
+        <circle id="pdAHead" cx="78" cy="96" r="26" fill="#27ae60"/>
+        <circle cx="71" cy="92" r="3.5" fill="#fff"/><circle cx="85" cy="92" r="3.5" fill="#fff"/>
+        <path id="pdASmile" d="M70 103 Q78 109 86 103" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path id="pdAFrown" d="M70 100 Q78 95 86 100" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0"/>
+        <rect id="pdABody" x="56" y="124" width="44" height="42" rx="12" fill="#27ae60" opacity=".85"/>
+        <rect x="40" y="58" width="58" height="30" rx="10" fill="#eef3f0"/>
+        <text id="pdATag" x="69" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#27ae60">C 合作</text>
+
+        <!-- 参与者 B -->
+        <circle id="pdBHead" cx="202" cy="96" r="26" fill="#27ae60"/>
+        <circle cx="195" cy="92" r="3.5" fill="#fff"/><circle cx="209" cy="92" r="3.5" fill="#fff"/>
+        <path id="pdBSmile" d="M194 103 Q202 109 210 103" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path id="pdBFrown" d="M194 100 Q202 95 210 100" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0"/>
+        <rect id="pdBBody" x="180" y="124" width="44" height="42" rx="12" fill="#27ae60" opacity=".85"/>
+        <rect x="182" y="58" width="58" height="30" rx="10" fill="#f3f0f2"/>
+        <text id="pdBTag" x="211" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#27ae60">C 合作</text>
+
+        <!-- 个体实时刑期（标在卡通下方） -->
+        <text id="pdAPay" x="78" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#2b3a8f">A：1 年</text>
+        <text id="pdBPay" x="202" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#2b3a8f">B：1 年</text>
+
+        <!-- 实时收益 -->
+        <text id="pdPayoff" x="132" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#2b3a8f">当前：A 1 年 · B 1 年</text>
+
+        <!-- 收益矩阵（当前格高亮，单位：年） -->
+        <g font-size="13" fill="#4a5468">
+          <rect x="62" y="204" width="156" height="62" rx="10" fill="#fff" stroke="#e3e8f4"/>
+          <text x="140" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#2b3a8f">收益矩阵（单位：年）</text>
+          <rect id="pdCell0" x="80" y="232" width="36" height="14" rx="4" fill="#eef1fb"/>
+          <rect id="pdCell1" x="164" y="232" width="36" height="14" rx="4" fill="#fff"/>
+          <rect id="pdCell2" x="80" y="250" width="36" height="14" rx="4" fill="#fff"/>
+          <rect id="pdCell3" x="164" y="250" width="36" height="14" rx="4" fill="#fff"/>
+          <text x="98" y="243" text-anchor="middle">1, 1</text>
+          <text x="182" y="243" text-anchor="middle">5, 0</text>
+          <text x="98" y="261" text-anchor="middle">0, 5</text>
+          <text x="182" y="261" text-anchor="middle">3, 3</text>
+        </g>
+        <text id="pdDesc" x="132" y="286" text-anchor="middle" font-size="13" fill="#4a5468">双方沉默（合作）：各判 1 年</text>
+
+        <!-- 右：公共物品博弈（JS 驱动：每轮随机合作/背叛，投入 → 累积增益 → 分红返还） -->
+        <defs>
+          <radialGradient id="coinGold" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#fff0a8"/>
+            <stop offset="55%" stop-color="#ffd24d"/>
+            <stop offset="100%" stop-color="#dd9417"/>
+          </radialGradient>
+        </defs>
+        <text x="428" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#2b3a8f">公共物品博弈 Public Goods Game</text>
+        <!-- 公共池 -->
+        <circle cx="420" cy="150" r="34" class="pool-grow"/>
+        <circle cx="420" cy="150" r="22" fill="#27ae60"/>
+        <text x="420" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">公共池</text>
+        <!-- 累积阶段浮现的增益金币（投入经公共池倍增） -->
+        <g id="pgBonus" class="pg-bonus" opacity="0">
+          <circle cx="410" cy="148" r="3.6" fill="url(#coinGold)"/><circle cx="428" cy="148" r="3.6" fill="url(#coinGold)"/>
+          <circle cx="419" cy="158" r="3.6" fill="url(#coinGold)"/><circle cx="413" cy="156" r="3.2" fill="url(#coinGold)"/>
+          <circle cx="425" cy="156" r="3.2" fill="url(#coinGold)"/>
+        </g>
+        <!-- 分红箭头（池 → 个体，JS 控制显隐） -->
+        <g id="pgOutArrows" stroke="#1f7fb8" stroke-width="1.8" stroke-dasharray="5 5" stroke-linecap="round" fill="none" opacity=".5"></g>
+        <!-- 个体（JS 生成） -->
+        <g id="pgPlayers"></g>
+        <!-- 投入箭头（合作个体 → 池，JS 控制显隐） -->
+        <g id="pgInArrows" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round" fill="none"></g>
+        <!-- 金币层（JS 生成飞行金币） -->
+        <g id="pgCoins"></g>
+        <text x="428" y="272" text-anchor="middle" font-size="13" fill="#4a5468">投入 c 单位成本 → 公共池累积 → 按人数分红返还</text>
+      </svg>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#tracker">追踪与查询论文</a>
+      <a class="btn btn-ghost" href="#interprets">研读文献解读</a>
+    </div>
+    <div class="hero-meta">
+      <span>研究方向：<b>演化博弈 / 合作演化</b></span>
+      <span>方法：<b>随机过程 / 复杂网络 / 仿真建模</b></span>
+      <span>应用：<b>绿色发展 / 公共治理</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 课题组简介 ============ -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">课题组简介</h2>
+    <p class="sec-sub">围绕“策略如何在相互作用中演化”这一核心问题，贯通理论建模、数值仿真与现实应用。</p>
+    <div class="card" style="margin-bottom:22px">
+      <p class="about-p">
+        本课题组以<span class="hl hl-1">演化博弈论</span>为核心理论工具，同时融合<span class="hl hl-5">随机过程</span>、<span class="hl hl-5">复杂网络</span>、统计物理与多智能体仿真方法，研究个体与群体在反复互动中的策略演化规律。
+        我们关注的基本问题是：在自私偏好、有限理性与信息不对称的现实条件下，<span class="hl hl-2">合作行为</span>为何能够出现、维持与扩散，又在何种条件下会被背叛者入侵；
+        种群结构、互动拓扑、收益参数、噪声与更新规则如何影响策略的稳定性与共存形态；当环境随策略行为共同变化时，系统又会呈现怎样的涌现、分岔与相变。
+        理论层面，课题组围绕<span class="hl hl-1">演化稳定策略</span>、<span class="hl hl-1">复制者方程</span>、<span class="hl hl-5">有限种群随机博弈</span>、Moran 过程与固定概率、<span class="hl hl-4">网络与空间上演化动态</span>、<span class="hl hl-4">间接互惠与声誉机制</span>、群体选择与多层选择等方向展开建模与分析，
+        力求给出清晰的均衡条件、稳定性判据与解析结论，并通过数值仿真加以检验。
+      </p>
+      <p class="about-p">
+        在应用层面，课题组特别关注<span class="hl hl-3">绿色发展与低碳经济</span>、<span class="hl hl-2">公共资源治理</span>、<span class="hl hl-1">平台与数字经济</span>中的多主体决策问题。
+        我们将<span class="hl hl-3">企业减排</span>、<span class="hl hl-3">政府监管</span>、<span class="hl hl-3">碳交易</span>、<span class="hl hl-3">绿色技术扩散</span>、公共品供给与隐私保护等现实问题抽象为相应的博弈结构，分析激励机制、奖惩制度与网络位置对合作水平和系统效率的影响，
+        并结合实证数据与政策情境对理论预测进行对照和修正。团队研究既注重数学上的严谨性，也强调模型对现实问题的解释力与政策参考价值。
+      </p>
+      <p class="about-p">
+        在方法工具上，课题组形成了“<span class="hl hl-1">解析建模—随机与网络仿真—数据验证</span>”的完整流程：理论推导阶段使用博弈论、微分方程与随机过程工具，给出均衡条件、稳定性判据与演化阈值；
+        仿真阶段基于 <span class="hl hl-5">Python</span>、<span class="hl hl-5">NumPy</span>、<span class="hl hl-5">NetworkX</span> 等实现 Moran 过程、复制者动态与多智能体互动，系统考察种群规模、选择强度、收益成本比、网络拓扑、噪声与更新规则对结果的影响；
+        验证阶段则借助统计分析与公开数据，检验模型预测与现实行为、政策情境的吻合程度。研究课题大致可分为几条主线：<span class="hl hl-2">合作行为的演化机制与维持条件</span>、<span class="hl hl-4">结构化种群上的网络与空间博弈</span>、
+        声誉与惩罚奖励等制度因素的作用、有限种群与随机噪声下的策略稳定性，以及面向绿色发展、公共治理与数字平台的应用建模。各主线之间相互支撑，理论结论可为应用建模提供判据，
+        现实问题也反过来推动理论模型的拓展与细化。
+      </p>
+      <p class="about-p">
+        课题组欢迎具有<span class="hl hl-1">数学</span>、<span class="hl hl-1">统计学</span>、<span class="hl hl-1">系统科学</span>、<span class="hl hl-1">计算机</span>、<span class="hl hl-1">经济学</span>与<span class="hl hl-1">环境科学</span>背景的同学加入。在培养上，我们强调夯实博弈论与随机过程基础，掌握 <span class="hl hl-5">Python / NetworkX / NumPy</span> 等仿真工具，
+        训练从现实问题提炼模型、从模型推导结论、用仿真与数据验证结论的完整研究链条；定期开展文献精读、组会汇报与跨方向讨论，鼓励学生在<span class="hl hl-2">合作演化</span>、<span class="hl hl-4">网络博弈</span>、<span class="hl hl-5">复杂系统</span>与<span class="hl hl-3">绿色治理</span>等方向形成自己的研究兴趣。
+        课题组与校内外相关团队保持交流合作，持续追踪演化博弈、行为博弈与复杂系统领域的前沿成果，致力于产出兼具理论深度与现实意义的研究工作。
+      </p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon-chip chip-indigo">🎲</div><h3>演化博弈基础理论</h3><p>演化稳定策略、复制者方程、随机更新过程、固定概率与 fixation time，刻画有限与无限种群中的策略选择动态。</p></div>
+      <div class="card"><div class="icon-chip chip-cyan">🤝</div><h3>合作演化机制</h3><p>亲缘选择、直接互惠、间接互惠、网络互惠与群体选择五大机制，研究声誉、惩罚、奖励与耐心如何维持合作。</p></div>
+      <div class="card"><div class="icon-chip chip-green">🕸️</div><h3>网络与空间博弈</h3><p>在格点、随机图、无标度网络与共演化网络上研究博弈动态，分析拓扑结构、迁移与环境反馈对合作水平的影响。</p></div>
+      <div class="card"><div class="icon-chip chip-purple">🧮</div><h3>复杂系统与多主体仿真</h3><p>基于 Agent 的建模、演化博弈仿真、网络科学与统计分析，揭示涌现、相变与鲁棒性等复杂系统行为。</p></div>
+      <div class="card"><div class="icon-chip chip-orange">🌱</div><h3>绿色发展与低碳经济</h3><p>企业减排、政府监管、碳交易与绿色技术扩散，分析多主体策略互动下的政策激励与协同路径。</p></div>
+      <div class="card"><div class="icon-chip chip-rose">📊</div><h3>公共治理与数字经济</h3><p>公共池塘资源、平台治理、隐私保护与数字信任等场景中的多主体博弈，结合实证数据检验理论预测。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 成员 ============ -->
+<section id="members">
+  <div class="wrap">
+    <h2 class="sec-title">课题组成员</h2>
+    <p class="sec-sub">下方为占位信息，可在 HTML 中替换为真实姓名、照片与研究方向（照片放入 <code>&lt;div class="avatar"&gt;</code> 内的 <code>&lt;img&gt;</code>）。</p>
+    <div class="grid grid-3" id="memberGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 文献解读 ============ -->
+<section id="interprets">
+  <div class="wrap">
+    <div class="entry-head">
+      <h2 class="sec-title">演化博弈经典文献解读</h2>
+      <div class="entry-side">
+        <span class="entry-arrow-wrap"><svg viewBox="0 0 120 26" preserveAspectRatio="none"><line class="entry-arrow-line" x1="4" y1="13" x2="100" y2="13"/><path class="entry-arrow-head" d="M100 5 L118 13 L100 21 Z"/></svg></span>
+        <span class="click-tip">点击这里</span>
+        <a class="circle-link" href="演化博弈经典文献解读.html" target="_blank" rel="noopener" title="进入文献解读页面">📄<span class="entry-finger" aria-hidden="true">👆</span></a>
+      </div>
+    </div>
+    <p class="sec-sub">具体论文、出处与解读均在独立网页中呈现，点击右侧图标进入对应文献解读页面。</p>
+  </div>
+</section>
+
+<!-- ============ 阅读笔记 ============ -->
+<section id="notes">
+  <div class="wrap">
+    <div class="entry-head">
+      <h2 class="sec-title">文献阅读笔记</h2>
+      <div class="entry-side">
+        <span class="entry-arrow-wrap"><svg viewBox="0 0 120 26" preserveAspectRatio="none"><line class="entry-arrow-line" x1="4" y1="13" x2="100" y2="13"/><path class="entry-arrow-head" d="M100 5 L118 13 L100 21 Z"/></svg></span>
+        <span class="click-tip">点击这里</span>
+        <a class="circle-link" href="#" target="_blank" rel="noopener" title="进入阅读笔记页面">📖<span class="entry-finger" aria-hidden="true">👆</span></a>
+      </div>
+    </div>
+    <p class="sec-sub">精读笔记正文在独立网页中呈现，点击右侧图标进入对应笔记页面。</p>
+  </div>
+</section>
+
+<!-- ============ 入门资料 ============ -->
+<section id="resources">
+  <div class="wrap">
+    <div class="entry-head">
+      <h2 class="sec-title">研究生入门资料</h2>
+      <div class="entry-side">
+        <span class="entry-arrow-wrap"><svg viewBox="0 0 120 26" preserveAspectRatio="none"><line class="entry-arrow-line" x1="4" y1="13" x2="100" y2="13"/><path class="entry-arrow-head" d="M100 5 L118 13 L100 21 Z"/></svg></span>
+        <span class="click-tip">点击这里</span>
+        <a class="circle-link" href="#" target="_blank" rel="noopener" title="进入入门资料页面">🔗<span class="entry-finger" aria-hidden="true">👆</span></a>
+      </div>
+    </div>
+    <p class="sec-sub">资料书目、导读与仿真说明均在独立网页中呈现，点击右侧图标进入对应资料页面。</p>
+  </div>
+</section>
+
+<!-- ============ 课题组组会记录 ============ -->
+<section id="meetings">
+  <div class="wrap">
+    <div class="entry-head">
+      <h2 class="sec-title">课题组组会记录</h2>
+      <div class="entry-side">
+        <span class="entry-arrow-wrap"><svg viewBox="0 0 120 26" preserveAspectRatio="none"><line class="entry-arrow-line" x1="4" y1="13" x2="100" y2="13"/><path class="entry-arrow-head" d="M100 5 L118 13 L100 21 Z"/></svg></span>
+        <span class="click-tip">点击这里</span>
+        <a class="circle-link" href="#" target="_blank" rel="noopener" title="进入组会记录页面">📝<span class="entry-finger" aria-hidden="true">👆</span></a>
+      </div>
+    </div>
+    <p class="sec-sub">本组会记录按时间倒序整理历次组会的选题汇报、论文研读、模型进展与讨论结论，涵盖汇报人、主题、核心问题、仿真结果、下一步计划与遗留问题。记录正文在独立网页中呈现，便于研究生追溯讨论脉络、接续前期工作并查漏补缺；点击右侧图标进入对应组会记录页面，链接可在脚本中按需替换。</p>
+  </div>
+</section>
+
+<!-- ============ 期刊导航 ============ -->
+<section id="journals">
+  <div class="wrap">
+    <h2 class="sec-title">相关期刊官网导航</h2>
+    <p class="sec-sub">下列为演化博弈、合作演化与复杂系统领域常见期刊，卡片标注全称与标准缩写，并提供官网入口与站内检索入口；部分海外期刊在国内网络下可能需要借助 DOI 或检索入口访问。</p>
+    <div class="grid grid-3" id="journalGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 文献追踪与查询 ============ -->
+<section id="tracker">
+  <div class="wrap">
+    <h2 class="sec-title">文献追踪与查询</h2>
+    <p class="sec-sub">页面打开后自动检索近期演化博弈相关论文；可点选下方主题标签、选择期刊、手动输入关键词、设定时间范围（近半个月 / 1 / 3 / 6 / 12 个月或指定年份）重新查询；系统按标题、摘要与期刊做多级相关性过滤，仅保留与演化博弈直接相关的文献，剔除仅偶然出现关键词的无关条目。元数据来自 Crossref 公开接口，条目含标题、作者、期刊、日期与 DOI 原文链接；若接口不可用，可使用下方外部检索入口继续查找。</p>
+    <div class="rec-panel">
+      <div class="controls">
+        <div class="control"><label for="journalSel">期刊</label><select id="journalSel"></select></div>
+        <div class="control"><label for="rangeSel">时间范围</label>
+          <select id="rangeSel">
+            <option value="15d">最近半个月</option>
+            <option value="1m" selected>最近 1 个月</option>
+            <option value="3m">最近 3 个月</option>
+            <option value="6m">最近 6 个月</option>
+            <option value="1y">最近 1 年</option>
+            <option value="year">指定年份</option>
+          </select>
+        </div>
+        <div class="control year-box" id="yearBox"><label for="yearInput">年份</label><input type="number" id="yearInput" min="1990" max="2026" placeholder="如 2026"></div>
+        <div class="control"><label for="kwInput">关键词</label><input type="text" id="kwInput" placeholder="evolutionary game theory, cooperation, network…"></div>
+      </div>
+      <div class="kw-row" id="kwRow"></div>
+      <div class="control-row-btns">
+        <button class="btn btn-primary" id="recBtn">🔎 查询论文</button>
+        <div class="lang-toggle" role="group" aria-label="文献显示语言">
+          <button class="btn btn-ghost lang-btn active" id="langEn">English</button>
+          <button class="btn btn-ghost lang-btn" id="langZh">中文显示</button>
+        </div>
+        <span class="status-line" id="statusLine"></span>
+      </div>
+      <div class="rec-results" id="recResults"></div>
+      <div class="source-links" id="sourceLinks"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>演化博弈与复杂系统课题组</b><br>研究方向：演化博弈论 · 合作演化 · 网络博弈 · 复杂系统 · 绿色发展应用</div>
+    <div>联系邮箱：<b>group@example.edu.cn</b>（请替换为真实邮箱）<br>地址：教学楼 / 实验中心（请补充）</div>
+    <div class="view-box">
+      <div class="view-screen">
+        <span class="label">本站访问量</span>
+        <span class="view-digits" id="viewDigits">------</span>
+      </div>
+      <!-- <span class="view-hint">访问次数由公开统计接口远程累计；如需百度统计式后台看板，可在下方预留位置接入百度统计 hm.js 代码。</span> -->
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================ 数据 ============================================================ */
+const MEMBERS = [
+  {name:"（导师姓名）", role:"教授 / 课题组负责人", initial:"导", color:"#2b3a8f", bio:"研究方向：演化博弈理论、合作演化与复杂系统建模；主持相关科研项目，指导研究生开展理论与应用研究。", contact:"邮箱：leader@example.edu.cn"},
+  {name:"（博士后）", role:"博士后研究员", initial:"博", color:"#22a6b3", bio:"研究方向：网络上的演化博弈、随机更新过程与固定概率分析。", contact:"邮箱：postdoc@example.edu.cn"},
+  {name:"（博士研究生 · 一年级）", role:"博士研究生", initial:"博", color:"#8e44ad", bio:"研究方向：共演化网络与声誉机制下的合作维持；正在补修随机过程与网络科学。", contact:"邮箱：phd1@example.edu.cn"},
+  {name:"（硕士研究生 · 二年级）", role:"硕士研究生", initial:"硕", color:"#e67e22", bio:"研究方向：低碳治理中的政企演化博弈与政策仿真。", contact:"邮箱：master1@example.edu.cn"},
+  {name:"（硕士研究生 · 一年级）", role:"硕士研究生", initial:"硕", color:"#27ae60", bio:"研究方向：公共资源困境中的惩罚与奖励机制仿真。", contact:"邮箱：master2@example.edu.cn"},
+  {name:"（访问学生）", role:"访问学生", initial:"访", color:"#d6336c", bio:"研究方向：演化博弈与行为经济学实验数据建模。", contact:"邮箱：visitor@example.edu.cn"}
+];
+
+/* 期刊：full 全称 / abbr 缩写 / issn / url 官网 / search 站内检索 */
+const JOURNALS = [
+  {full:"Nature", abbr:"Nature", issn:"0028-0836", desc:"综合科学顶刊，常刊发合作演化、社会困境与复杂系统突破性论文。", url:"https://www.nature.com/", search:"https://www.nature.com/search?q=evolutionary+game+theory", color:"j-color-1"},
+  {full:"Nature Communications", abbr:"Nat. Commun.", issn:"2041-1723", desc:"开放获取综合刊，收录演化博弈、网络科学与行为博弈研究。", url:"https://www.nature.com/ncomms/", search:"https://www.nature.com/search?q=evolutionary+game+theory&journal=ncomms", color:"j-color-2"},
+  {full:"Science", abbr:"Science", issn:"0036-8075", desc:"综合科学顶刊，合作演化、人类行为与复杂系统方向的重要成果平台。", url:"https://www.science.org/", search:"https://www.science.org/action/doSearch?AllField=evolutionary+game+theory", color:"j-color-3"},
+  {full:"Science Advances", abbr:"Sci. Adv.", issn:"2375-2548", desc:"Science 旗下开放获取刊，涵盖非线性动力学、网络与群体行为研究。", url:"https://www.science.org/journal/sciadv", search:"https://www.science.org/action/doSearch?AllField=evolutionary+game+theory&SeriesKey=sciadv", color:"j-color-4"},
+  {full:"Proceedings of the National Academy of Sciences", abbr:"PNAS", issn:"0027-8424", desc:"美国国家科学院院刊，群体选择、演化动力学与行为生态学常见阵地。", url:"https://www.pnas.org/", search:"https://www.pnas.org/action/doSearch?AllField=evolutionary+game+theory", color:"j-color-5"},
+  {full:"Physical Review Letters", abbr:"Phys. Rev. Lett.", issn:"0031-9007", desc:"物理顶刊，空间博弈、统计物理与社会系统相变等交叉方向的出口。", url:"https://journals.aps.org/prl/", search:"https://journals.aps.org/prl/search?query=evolutionary+game+theory", color:"j-color-6"},
+  {full:"Nature Human Behaviour", abbr:"Nat. Hum. Behav.", issn:"2397-3374", desc:"收录人类合作、社会偏好、行为博弈与决策实验研究。", url:"https://www.nature.com/nathumbehav/", search:"https://www.nature.com/search?q=evolutionary+game+theory&journal=nathumbehav", color:"j-color-2"},
+  {full:"Nature Physics", abbr:"Nat. Phys.", issn:"1745-2473", desc:"统计物理、复杂网络与社会系统集体行为方向的重要期刊。", url:"https://www.nature.com/nphys/", search:"https://www.nature.com/search?q=evolutionary+game+theory&journal=nphys", color:"j-color-4"},
+  {full:"Proceedings of the Royal Society B", abbr:"Proc. R. Soc. B", issn:"0962-8452", desc:"英国皇家学会会刊 B 辑，演化生物学与合作演化传统阵地。", url:"https://royalsocietypublishing.org/journal/rspb", search:"https://royalsocietypublishing.org/action/doSearch?AllField=evolutionary+game+theory&SeriesKey=rspb", color:"j-color-1"},
+  {full:"Physical Review E", abbr:"Phys. Rev. E", issn:"2470-0045", desc:"统计物理、非线性动力学与复杂系统，空间博弈与网络演化常见出口。", url:"https://journals.aps.org/pre/", search:"https://journals.aps.org/pre/search?query=evolutionary+game+theory", color:"j-color-6"},
+  {full:"Chaos", abbr:"Chaos", issn:"1054-1500", desc:"非线性科学交叉刊，关注博弈动力学、群体行为与涌现现象。", url:"https://pubs.aip.org/chaos", search:"https://pubs.aip.org/search?searchTerm=evolutionary+game+theory&publication=chaos", color:"j-color-5"},
+  {full:"Games", abbr:"Games (MDPI)", issn:"2073-4336", desc:"博弈论开放获取期刊，演化博弈与合作机制研究的专刊集中地。", url:"https://www.mdpi.com/journal/games", search:"https://www.mdpi.com/search?q=evolutionary+game+theory&journal=games", color:"j-color-3"},
+  {full:"eLife", abbr:"eLife", issn:"2050-084X", desc:"开放获取生命科学与行为科学刊，合作演化与社会行为研究。", url:"https://elifesciences.org/", search:"https://elifesciences.org/search?keyword=evolutionary+game+theory", color:"j-color-1"},
+  {full:"Journal of Theoretical Biology", abbr:"J. Theor. Biol.", issn:"0022-5193", desc:"理论生物学经典期刊，演化博弈模型与生物合作机制研究。", url:"https://www.sciencedirect.com/journal/journal-of-theoretical-biology", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-4"},
+  {full:"PLOS ONE", abbr:"PLOS ONE", issn:"1932-6203", desc:"综合开放获取刊，收录博弈仿真、社会困境与跨学科合作研究。", url:"https://journals.plos.org/plosone/", search:"https://journals.plos.org/plosone/s/search?query=evolutionary+game+theory", color:"j-color-2"},
+  {full:"Chaos, Solitons & Fractals", abbr:"Chaos Solitons Fractals", issn:"0960-0779", desc:"非线性科学交叉刊，复杂网络、博弈动力学与系统相变研究常见发表地。", url:"https://www.sciencedirect.com/journal/chaos-solitons-and-fractals", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-5"},
+  {full:"Applied Mathematics and Computation", abbr:"Appl. Math. Comput.", issn:"0096-3003", desc:"应用数学与计算刊，博弈模型、微分博弈与智能决策计算方法。", url:"https://www.sciencedirect.com/journal/applied-mathematics-and-computation", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-6"},
+  {full:"Knowledge-Based Systems", abbr:"Knowl.-Based Syst.", issn:"0950-7051", desc:"知识系统与人工智能刊，智能决策、多主体博弈与合作建模应用。", url:"https://www.sciencedirect.com/journal/knowledge-based-systems", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-3"},
+  {full:"Games and Economic Behavior", abbr:"Games Econ. Behav.", issn:"0899-8256", desc:"博弈论与经济学核心期刊，演化博弈、学习动态与策略行为理论研究。", url:"https://www.sciencedirect.com/journal/games-and-economic-behavior", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-1"},
+  {full:"Physica A: Statistical Mechanics and its Applications", abbr:"Physica A", issn:"0378-4371", desc:"统计物理及其应用刊，社会物理、网络博弈与集体行为建模。", url:"https://www.sciencedirect.com/journal/physica-a-statistical-mechanics-and-its-applications", search:"https://www.sciencedirect.com/search?qs=evolutionary+game+theory", color:"j-color-4"},
+  {full:"International Journal of Game Theory", abbr:"Int. J. Game Theory", issn:"0020-7276", desc:"博弈论专业期刊，合作与非合作博弈、演化博弈理论的经典出口。", url:"https://link.springer.com/journal/182", search:"https://link.springer.com/search?query=evolutionary+game+theory&journal=182", color:"j-color-2"}
+];
+
+const SOURCES = [
+  {name:"Google Scholar", url:q=>"https://scholar.google.com/scholar?q="+q},
+  {name:"arXiv", url:q=>"https://arxiv.org/search/?searchtype=all&query="+q},
+  {name:"Crossref", url:q=>"https://search.crossref.org/?q="+q}
+];
+
+/* 演化博弈相关可选关键词（标签点选）；en 为提交给检索接口的词 */
+const KEYWORDS = [
+  {zh:"演化博弈", en:"evolutionary game theory"},
+  {zh:"合作", en:"cooperation"},
+  {zh:"囚徒困境", en:"prisoner's dilemma"},
+  {zh:"公共物品博弈", en:"public goods game"},
+  {zh:"互惠", en:"reciprocity"},
+  {zh:"声誉", en:"reputation"},
+  {zh:"网络互惠", en:"network reciprocity"},
+  {zh:"空间博弈", en:"spatial game"},
+  {zh:"演化稳定策略", en:"evolutionary stable strategy"},
+  {zh:"复制者动态", en:"replicator dynamics"},
+  {zh:"有限种群", en:"finite population"},
+  {zh:"群体选择", en:"group selection"},
+  {zh:"惩罚", en:"punishment"},
+  {zh:"社会困境", en:"social dilemma"},
+  {zh:"演化动态", en:"evolutionary dynamics"},
+  {zh:"网络博弈", en:"network game"}
+];
+
+/* 课题组动态：在此数组中新增 / 删除 / 修改条目即可更新首页滚动新闻
+   type: paper 论文新发表 | talk 学术报告 / 研读 | event 组内活动 | notice 预告
+   url 可留空（显示为纯文本），填写后标题带跳转链接 */
+const NEWS_TYPE={
+  paper:["tag-paper","论文"], talk:["tag-talk","报告"],
+  event:["tag-event","活动"], notice:["tag-notice","预告"]
+};
+const NEWS=[
+  {date:"2026-12-25", type:"paper", title:"合作演化新模型论文被 Games 期刊接收", desc:"基于网络互惠与声誉机制的共演化模型，仿真刻画了群体规模与连接密度对合作水平的影响，论文链接见原文。", url:"#"},
+  {date:"2026-12-20", type:"talk", title:"组会研读：网络互惠与空间博弈专题", desc:"围绕网格网络、随机图上的策略更新过程，讨论合作簇的形成、稳定性与噪声鲁棒性，梳理待验证假设。", url:""},
+  {date:"2026-12-15", type:"event", title:"参加复杂系统与行为经济学学术年会", desc:"汇报公共资源困境中惩罚与奖励机制的仿真结果，与同行交流有限种群演化博弈的最新进展。", url:""},
+  {date:"2026-12-10", type:"notice", title:"预告：下周学术报告安排", desc:"拟邀请方向内青年学者分享多智能体合作学习与演化博弈交叉研究，具体时间与会议室另行通知。", url:"#"},
+  {date:"2026-12-05", type:"paper", title:"公共物品博弈惩罚机制仿真工作投稿", desc:"比较奖惩组合对公共池贡献与搭便车行为的影响，补充成本参数与群体规模的敏感性分析后投稿。", url:""}
+];
+
+/* 相关性词表：强语境词命中其一即保留；弱词需至少命中 2 个，避免偶然关键词误命中 */
+const STRONG_TERMS = [
+  "evolutionary game","game theory","game-theoretic","cooperat","cooperation","cooperative","dilemma","prisoner",
+  "public good","public goods","reciproc","reputation","altruism","replicator","evolutionary stable","group selection",
+  "punishment","defection","hawk","dove","snowdrift","stag hunt","trust game","co-evolution","coevolution",
+  "evolutionary dynamics","evolutionary model","social dilemma","indirect reciprocity","network reciprocity",
+  "spatial game","finite population","fixed probability","moran process","evolutionary stable strategy",
+  "strategy evolution","social learning","population game","cooperative behavior","evolutionary game theory"
+];
+const WEAK_TERMS = [
+  "game","strategy","network","population","trust","bargaining","collective","agent",
+  "interaction","selection","payoff","pay-off"
+];
+
+/* ============================================================ 渲染 ============================================================ */
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+
+/* 渲染课题组动态：条目复制一份实现垂直无缝滚动；悬停暂停由 CSS 控制 */
+function renderNews(){
+  const track=document.getElementById("newsTrack");
+  if(!track)return;
+  if(!NEWS.length){track.innerHTML='<div class="news-item"><div class="news-body news-desc">暂无动态，敬请期待。</div></div>';return;}
+  const html=NEWS.map(n=>{
+    const pair=NEWS_TYPE[n.type]||["tag-notice","动态"];
+    const title=n.url
+      ? `<a class="news-link" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`
+      : `<span class="news-title">${esc(n.title)}</span>`;
+    return `<div class="news-item"><div class="news-date">${esc(n.date)}</div><div class="news-body"><span class="news-tag ${pair[0]}">${pair[1]}</span>${title}<div class="news-desc">${esc(n.desc)}</div></div></div>`;
+  }).join("");
+  track.innerHTML=html+html;
+}
+
+/* 访问量：远程公开统计接口计数（不写浏览器存储、不建本地数据库）；失败时显示占位 */
+const VIEW_KEY="evogroup-complex-systems-portal-2026";
+async function renderViews(){
+  const box=document.getElementById("viewDigits");
+  if(!box)return;
+  try{
+    const resp=await fetch("https://countapi.mileshilliard.com/api/v1/hit/"+VIEW_KEY,{headers:{"Accept":"application/json"}});
+    if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const data=await resp.json();
+    box.textContent=String(data.value||0).padStart(6,"0");
+  }catch(e){ box.textContent="------"; }
+}
+
+function renderMembers(){
+  const g=document.getElementById("memberGrid");
+  MEMBERS.forEach(m=>{
+    const c=el("div","card member");
+    c.innerHTML=`<div class="avatar" style="background:${m.color}">${m.initial}</div><h3>${m.name}</h3><div class="role">${m.role}</div><p class="bio">${m.bio}</p><div class="contact">${m.contact}</div>`;
+    g.appendChild(c);
+  });
+}
+
+function renderJournals(){
+  const g=document.getElementById("journalGrid");
+  JOURNALS.forEach(j=>{
+    const c=el("div","card journal "+j.color);
+    c.innerHTML=`
+      <div class="j-name">${j.full}</div>
+      <div class="j-abbr">${j.abbr} · ISSN ${j.issn}</div>
+      <div class="j-desc">${j.desc}</div>
+      <a class="j-link" href="${j.url}" target="_blank" rel="noopener">🌐 期刊官网</a>
+      <a class="j-link" href="${j.search}" target="_blank" rel="noopener">🔎 站内检索演化博弈</a>`;
+    g.appendChild(c);
+  });
+  const sel=document.getElementById("journalSel");
+  sel.appendChild(new Option("全部期刊",""));
+  JOURNALS.forEach(j=>sel.appendChild(new Option(j.full,j.issn)));
+}
+
+function renderKeywords(){
+  const row=document.getElementById("kwRow");
+  KEYWORDS.forEach((k,i)=>{
+    const lab=el("label","chk");
+    lab.innerHTML=`<input type="checkbox" value="${k.en}"><span>${k.zh}</span><span class="en">${k.en}</span>`;
+    lab.querySelector("input").addEventListener("change",()=>{
+      lab.classList.toggle("active",lab.querySelector("input").checked);
+      fetchLatest();
+    });
+    row.appendChild(lab);
+  });
+}
+
+function selectedKeywords(){
+  return Array.from(document.querySelectorAll("#kwRow input:checked")).map(x=>x.value);
+}
+
+/* 相关性判定：标题/期刊/摘要是否命中检索词 */
+function cleanAbstract(a){return (a||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ");}
+function esc(s){
+  return String(s==null?"":s)
+    .replace(/&#x2019;|&#39;|&apos;/g,"'")
+    .replace(/&quot;/g,'"')
+    .replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/&amp;/g,"&")
+    .replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function termHit(hay, term){
+  return term.toLowerCase().split(/\s+/).some(w=>{
+    if(w.length<5) return false;
+    return hay.includes(w.slice(0, w.length-1));
+  });
+}
+function weakCount(hay){return WEAK_TERMS.filter(w=>hay.includes(w)).length;}
+function strongHit(hay){return STRONG_TERMS.some(w=>hay.includes(w));}
+function isRelevant(title, venue, abstract, selectedEn){
+  const t=(title||"").toLowerCase(), v=(venue||"").toLowerCase(), a=(abstract||"").toLowerCase();
+  const tv=(t+" "+v);
+  if(selectedEn.length){
+    if(selectedEn.some(x=>termHit(tv,x))) return true;
+    if(strongHit(tv)) return true;
+    /* 摘要命中强词但标题/期刊无关时，需再有助推弱词，避免摘要噪声误纳 */
+    if(strongHit(a) && weakCount(tv)>=1) return true;
+    return false;
+  }
+  if(strongHit(tv)) return true;
+  if(strongHit(a) && weakCount(tv)>=1) return true;
+  return weakCount(tv)>=2;
+}
+
+/* ============================================================ 文献追踪与查询（Crossref） ============================================================ */
+const statusLine=document.getElementById("statusLine");
+const recResults=document.getElementById("recResults");
+
+/* 显示语言：默认英文；中文模式用内置领域术语词典做辅助替换（整句精译需另接翻译服务） */
+let uiLang="en";
+let lastItems=[];
+const GLOSSARY=[
+  ["evolutionary game theory","演化博弈论"],["evolutionary games","演化博弈"],["cooperation evolution","合作演化"],
+  ["evolutionary stable strategy","演化稳定策略"],["replicator dynamics","复制者动态"],["network reciprocity","网络互惠"],
+  ["public goods game","公共物品博弈"],["prisoner's dilemma","囚徒困境"],["social dilemma","社会困境"],
+  ["indirect reciprocity","间接互惠"],["finite population","有限种群"],["group selection","群体选择"],
+  ["evolutionary dynamics","演化动态"],["evolutionary dynamics of cooperation","合作演化动态"],
+  ["trust game","信任博弈"],["stag hunt","猎鹿博弈"],["snowdrift game","雪堆博弈"],
+  ["mixed strategy","混合策略"],["natural selection","自然选择"],["evolution of cooperation","合作的演化"],
+  ["cooperation","合作"],["cooperative","合作的"],["co-evolution","共演化"],["coevolution","共演化"],
+  ["defection","背叛"],["defect","背叛"],["reciprocity","互惠"],["reputation","声誉"],["altruism","利他"],
+  ["punishment","惩罚"],["reward","奖励"],["spatial game","空间博弈"],["network game","网络博弈"],
+  ["evolutionary game","演化博弈"],["evolutionary","演化"],["strategy","策略"],["strategies","策略"],
+  ["network","网络"],["population","种群"],["equilibrium","均衡"],["fitness","适应度"],["payoff","收益"],
+  ["cost","成本"],["behavior","行为"],["behaviour","行为"],["simulation","仿真"],["model","模型"],
+  ["dynamics","动态"],["behavioral","行为的"],["maintenance","维持"],["cluster","合作簇"],["extinction","消亡"],
+  ["evolution","演化"],["game","博弈"],["altruistic","利他的"]
+];
+function trZh(text){
+  if(uiLang!=="zh"||!text) return text||"";
+  let s=String(text);
+  GLOSSARY.forEach(([en,zh])=>{
+    const esc=en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    s=s.replace(new RegExp("\\b"+esc+"\\b","gi"),zh);
+  });
+  return s;
+}
+function absText(it){
+  const abs=cleanAbstract(it.abstract);
+  if(!abs) return uiLang==="zh"?"Crossref 未提供摘要。":"Abstract not provided by Crossref.";
+  return abs.length>170?abs.slice(0,170)+"…":abs;
+}
+/* 机器翻译：优先免费公开接口 MyMemory（en→zh-CN），失败回退内置术语词典；结果内存缓存 */
+const mtCache={};
+async function mtZh(text){
+  if(uiLang!=="zh"||!text) return text||"";
+  const s=String(text);
+  if(/未提供|not provided/i.test(s)) return s;
+  if(mtCache[s]!==undefined) return mtCache[s];
+  let out=trZh(s);
+  try{
+    const q=encodeURIComponent(s.slice(0,500));
+    const r=await fetch(`https://api.mymemory.translated.net/get?q=${q}&langpair=en|zh-CN&de=evo.group2026@example.edu.cn`);
+    if(r.ok){const d=await r.json();if(d.responseStatus===200&&d.responseData&&d.responseData.translatedText){out=d.responseData.translatedText;}}
+  }catch(e){}
+  mtCache[s]=out;return out;
+}
+
+function fmtDate(parts){if(!parts||!parts.length)return "";const[y,m,d]=parts;if(!y)return "";return `${y}-${String(m||1).padStart(2,"0")}-${String(d||1).padStart(2,"0")}`;}
+function parseDate(item){for(const k of ["published","published-online","published-print","issued","created"]){const dp=item[k]&&item[k]["date-parts"];if(dp&&dp[0]&&dp[0][0])return fmtDate(dp[0]);}return "";}
+function authorStr(item){const a=item.author||[];if(!a.length)return "佚名";const n=a.map(x=>(x.family||"")+(x.given?" "+x.given[0]+".":""));return n.slice(0,3).join(", ")+(n.length>3?" et al.":"");}
+
+function buildRange(){
+  const range=document.getElementById("rangeSel").value;const today=new Date();let from=null,until=null;
+  if(range==="year"){let y=parseInt(document.getElementById("yearInput").value,10);if(!y)y=today.getFullYear();from=`${y}-01-01`;until=`${y}-12-31`;}
+  else{const days={"15d":15,"1m":30,"3m":90,"6m":180,"1y":365}[range];const d=new Date(today.getTime()-days*86400000);from=d.toISOString().slice(0,10);until=today.toISOString().slice(0,10);}
+  return {from,until};
+}
+
+async function fetchLatest(){
+  const issn=document.getElementById("journalSel").value;
+  const manual=document.getElementById("kwInput").value.trim();
+  const selected=selectedKeywords();
+  const terms=[...selected, manual].filter(Boolean);
+  const query=terms.length?terms.join(" "):"evolutionary game theory cooperation";
+  const {from,until}=buildRange();
+  recResults.innerHTML="";
+  recResults.appendChild(el("div","loading",`<div class="spinner"></div> 正在检索 Crossref 公开数据库…`));
+  statusLine.textContent="";
+  const filters=[];
+  if(issn)filters.push("issn:"+issn);
+  if(from)filters.push("from-pub-date:"+from);
+  if(until)filters.push("until-pub-date:"+until);
+  const params=new URLSearchParams({query:query,sort:"published",order:"desc",rows:"60",select:"title,author,container-title,abstract,published,issued,created,DOI,URL,ISSN,type,volume,issue,page,publisher,subject"});
+  if(filters.length)params.set("filter",filters.join(","));
+  const url="https://api.crossref.org/works?"+params.toString();
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
+    const resp=await fetch(url,{signal:ctrl.signal,headers:{"User-Agent":"EvoGroupPortal/1.0 (mailto:group@example.edu.cn)"}});
+    clearTimeout(timer);
+    if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const data=await resp.json();
+    let items=(data.message&&data.message.items)||[];
+    items=items.filter(it=>{
+      const dp=parseDate(it);if(!dp)return false;
+      if(from&&dp<from)return false;if(until&&dp>until)return false;
+      const title=(it.title||[""])[0];
+      if(title.length<=8)return false;
+      const venue=(it["container-title"]||[""])[0];
+      const abs=cleanAbstract(it.abstract);
+      return isRelevant(title, venue, abs, selected);
+    });
+    /* 相关性打分：标题命中强语境词优先，其次弱词，再按发表日期倒序 */
+    const relScore=it=>{
+      const t=(it.title||[""])[0].toLowerCase();
+      let s=0; if(STRONG_TERMS.some(w=>t.includes(w)))s+=2; if(WEAK_TERMS.some(w=>t.includes(w)))s+=1; return s;
+    };
+    items.sort((a,b)=>relScore(b)-relScore(a)||parseDate(b).localeCompare(parseDate(a)));
+    lastItems=items.slice(0,25);
+    recResults.innerHTML="";
+    if(!lastItems.length){recResults.appendChild(el("div","rec-empty","当前条件下未检索到与演化博弈直接相关的论文，可减少点选标签、放宽关键词或时间范围，或使用下方外部检索入口继续查找。"));}
+    else{statusLine.textContent=`共匹配 ${items.length} 条相关文献（标题强相关优先，其余按日期倒序）`;renderCards();}
+    renderSourceLinks(query);
+  }catch(err){
+    recResults.innerHTML="";
+    recResults.appendChild(el("div","rec-empty","⚠️ 实时检索暂时不可用（网络或接口限制）。可使用下方外部检索入口手动查找最新论文。"));
+    statusLine.textContent="";renderSourceLinks(query);
+  }
+}
+
+async function renderCards(){
+  recResults.innerHTML="";
+  for(const it of lastItems){
+    const card=liveCard(it);recResults.appendChild(card);
+    if(uiLang==="zh"){
+      const rawTitle=(it.title||[""])[0];
+      const rawAbs=absText(it);
+      const [t,a]=await Promise.all([mtZh(rawTitle),mtZh(rawAbs)]);
+      const te=card.querySelector(".p-title");const ae=card.querySelector(".p-abstract");
+      if(te)te.innerHTML=esc(t);
+      if(ae)ae.innerHTML=`<span class="abs-label">摘要</span>`+esc(a);
+    }
+  }
+}
+
+function volPageStr(it){
+  const vol=it.volume?("Vol. "+it.volume):"";
+  const iss=it.issue?("No. "+it.issue):"";
+  const pg=it.page?("pp. "+it.page):"";
+  return [vol,iss,pg].filter(Boolean).join(", ");
+}
+function typeLabel(t){
+  const m={ "journal-article":"期刊论文","preprint":"预印本","book-chapter":"书章","report":"研究报告","book":"著作","dataset":"数据集"};
+  return m[t]||(t||"其他");
+}
+function liveCard(it){
+  const rawTitle=(it.title||["（无标题）"])[0];
+  const rawVenue=(it["container-title"]||["未知期刊"])[0];
+  const title=esc(trZh(rawTitle));
+  const venue=esc(trZh(rawVenue));
+  const date=esc(parseDate(it));
+  const doi=(it.DOI||"").trim();
+  const link=doi?("https://doi.org/"+doi.replace(/\s+/g,"")):(it.URL||"#");
+  const author=esc(authorStr(it));
+  const absLabel=uiLang==="zh"?"摘要":"Abstract";
+  const abs=esc(trZh(absText(it)));
+  const vp=volPageStr(it);
+  const typeLab=typeLabel(it.type);
+  const linkText=uiLang==="zh"?"🔗 查看原文":"🔗 View original";
+  const c=el("div","card paper");
+  c.innerHTML=`
+    <div class="p-top"><a class="p-title" href="${esc(link)}" target="_blank" rel="noopener">${title}</a>${date?`<span class="p-date">${date}</span>`:""}</div>
+    <div class="p-meta">${author} · <span class="venue">${venue}</span>${vp?` · ${esc(vp)}`:""}<span class="p-type">${esc(typeLab)}</span></div>
+    <div class="p-abstract"><span class="abs-label">${absLabel}</span>${abs}</div>
+    <a class="p-link" href="${esc(link)}" target="_blank" rel="noopener">${linkText} <span class="doi">DOI: ${esc(doi)||"无"}</span></a>`;
+  return c;
+}
+
+function renderSourceLinks(kw){
+  const box=document.getElementById("sourceLinks");box.innerHTML="";
+  const q=encodeURIComponent(kw||"evolutionary game theory cooperation");
+  SOURCES.forEach(s=>{const a=el("a","btn btn-ghost","🔎 "+s.name+" 检索最新论文");a.href=s.url(q);a.target="_blank";a.rel="noopener";box.appendChild(a);});
+}
+
+/* ============================================================ 背景装饰水印 ============================================================ */
+function initDeco(){
+  const box=document.getElementById("deco");
+  const icons=["🎲","♟️","🕸️","🌱","🤝","⚖️","🌐"];
+  const n=14;
+  for(let i=0;i<n;i++){
+    const s=document.createElement("span");
+    s.textContent=icons[i%icons.length];
+    s.style.left=(Math.random()*96)+"%";
+    s.style.top=(Math.random()*96)+"%";
+    s.style.fontSize=(1.8+Math.random()*1.6)+"rem";
+    box.appendChild(s);
+  }
+}
+
+/* 背景粒子网络 */
+function initCanvas(){
+  const cv=document.getElementById("bg-canvas");const ctx=cv.getContext("2d");let W,H,pts=[];
+  const palette=["#2b3a8f","#22a6b3","#e67e22","#8e44ad","#27ae60"];
+  function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;const n=Math.min(46,Math.floor(W/28));
+    pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.4+1.4,c:palette[Math.floor(Math.random()*palette.length)]}));}
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;});
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){ctx.strokeStyle="rgba(43,58,143,"+(0.12*(1-d/120))+")";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+    pts.forEach(p=>{ctx.fillStyle=p.c;ctx.globalAlpha=.5;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();});
+    ctx.globalAlpha=1;requestAnimationFrame(step);
+  }
+  resize();step();window.addEventListener("resize",resize);
+}
+
+/* 事件绑定 */
+document.getElementById("burger").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+document.getElementById("rangeSel").addEventListener("change",e=>document.getElementById("yearBox").classList.toggle("show",e.target.value==="year"));
+document.getElementById("recBtn").addEventListener("click",fetchLatest);
+document.getElementById("journalSel").addEventListener("change",fetchLatest);
+document.getElementById("yearInput").addEventListener("change",fetchLatest);
+function setLang(lang){
+  uiLang=lang;
+  document.getElementById("langEn").classList.toggle("active",lang==="en");
+  document.getElementById("langZh").classList.toggle("active",lang==="zh");
+  if(lastItems.length) renderCards();
+}
+document.getElementById("langEn").addEventListener("click",()=>setLang("en"));
+document.getElementById("langZh").addEventListener("click",()=>setLang("zh"));
+
+/* ===== 公共物品博弈：JS 驱动，每轮随机合作/背叛，投入 → 累积增益 → 分红返还 ===== */
+const PG_NS="http://www.w3.org/2000/svg";
+const PG_POOL={x:420,y:150};
+const PG_POS=[{x:420,y:70},{x:498,y:106},{x:470,y:214},{x:370,y:214},{x:342,y:106}];
+let pgStrategies=[];
+/* ============ 囚徒困境 JS 状态机：四状态轮转，实时联动策略、表情、连线与收益 ============ */
+const PD_STATES=[
+  {a:"C",b:"C",line:"cc",cell:0,aY:1,bY:1,payoff:"A 1 年 · B 1 年",desc:"双方沉默（合作）：各判 1 年"},
+  {a:"C",b:"D",line:"mix",cell:1,aY:5,bY:0,payoff:"A 5 年 · B 0 年",desc:"A 沉默、B 认罪：B 获释(0 年)，A 判 5 年"},
+  {a:"D",b:"C",line:"mix",cell:2,aY:0,bY:5,payoff:"A 0 年 · B 5 年",desc:"A 认罪、B 沉默：A 获释(0 年)，B 判 5 年"},
+  {a:"D",b:"D",line:"dd",cell:3,aY:3,bY:3,payoff:"A 3 年 · B 3 年",desc:"双方都认罪（背叛）：各判 3 年"}
+];
+let pdIdx=0;
+function pdSetAgent(prefix,strat){
+  const col=strat==="C"?"#27ae60":"#d6336c";
+  document.getElementById(prefix+"Head").setAttribute("fill",col);
+  document.getElementById(prefix+"Body").setAttribute("fill",col);
+  document.getElementById(prefix+"Smile").setAttribute("opacity",strat==="C"?1:0);
+  document.getElementById(prefix+"Frown").setAttribute("opacity",strat==="D"?1:0);
+  const tag=document.getElementById(prefix+"Tag");
+  tag.textContent=strat==="C"?"C 合作":"D 背叛";
+  tag.setAttribute("fill",col);
+}
+function pdRender(){
+  const s=PD_STATES[pdIdx];
+  pdSetAgent("pdA",s.a);pdSetAgent("pdB",s.b);
+  document.getElementById("pdLineCc").setAttribute("opacity",s.line==="cc"?.85:0);
+  document.getElementById("pdLineMix").setAttribute("opacity",s.line==="mix"?.8:0);
+  document.getElementById("pdLineDd").setAttribute("opacity",s.line==="dd"?.75:0);
+  document.getElementById("pdPayoff").textContent="当前收益："+s.payoff;
+  document.getElementById("pdAPay").textContent="A："+s.aY+" 年";
+  document.getElementById("pdBPay").textContent="B："+s.bY+" 年";
+  document.getElementById("pdDesc").textContent=s.desc;
+  for(let i=0;i<4;i++){
+    document.getElementById("pdCell"+i).setAttribute("fill",i===s.cell?"#eef1fb":"#fff");
+  }
+}
+function initPD(){if(!document.getElementById("pdAHead"))return;pdRender();setInterval(()=>{pdIdx=(pdIdx+1)%PD_STATES.length;pdRender();},1500);}
+
+function pgEl(tag,attrs){const e=document.createElementNS(PG_NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function pgBuildPlayers(){
+  const g=document.getElementById("pgPlayers");g.innerHTML="";
+  pgStrategies=PG_POS.map(()=>Math.random()<0.6);
+  PG_POS.forEach((p,i)=>{
+    const coop=pgStrategies[i];
+    const color=coop?"#27ae60":"#9aa3b2";
+    const grp=pgEl("g",{class:"pg-player"});
+    grp.appendChild(pgEl("circle",{cx:p.x,cy:p.y,r:19,class:"pg-head",fill:color}));
+    grp.appendChild(pgEl("circle",{cx:p.x-6,cy:p.y-3,r:2.6,fill:"#fff"}));
+    grp.appendChild(pgEl("circle",{cx:p.x+6,cy:p.y-3,r:2.6,fill:"#fff"}));
+    const mouth=coop
+      ? pgEl("path",{d:`M${p.x-6} ${p.y+5} Q${p.x} ${p.y+10} ${p.x+6} ${p.y+5}`,stroke:"#fff","stroke-width":2,"stroke-linecap":"round",fill:"none",class:"pg-mouth"})
+      : pgEl("path",{d:`M${p.x-6} ${p.y+7} Q${p.x} ${p.y+2} ${p.x+6} ${p.y+7}`,stroke:"#fff","stroke-width":2,"stroke-linecap":"round",fill:"none",class:"pg-mouth"});
+    grp.appendChild(mouth);
+    grp.appendChild(pgEl("rect",{x:p.x-14,y:p.y+20,width:28,height:24,rx:8,class:"pg-body",fill:color,opacity:.85}));
+    const tag=pgEl("text",{x:p.x,y:p.y-27,"text-anchor":"middle","font-size":13,"font-weight":700,fill:coop?"#27ae60":"#d6336c"});
+    tag.textContent=coop?"C 合作":"D 背叛";
+    grp.appendChild(tag);
+    g.appendChild(grp);
+  });
+}
+function pgArrows(){
+  const inG=document.getElementById("pgInArrows");inG.innerHTML="";
+  const outG=document.getElementById("pgOutArrows");outG.innerHTML="";
+  PG_POS.forEach((p,i)=>{
+    outG.appendChild(pgEl("path",{d:`M${PG_POOL.x-14} ${PG_POOL.y-10} L${p.x} ${p.y}`,class:"pg-arrow",opacity:.5}));
+    if(pgStrategies[i]){
+      inG.appendChild(pgEl("path",{d:`M${p.x} ${p.y} L${PG_POOL.x-10} ${PG_POOL.y}`,class:"pg-arrow"}));
+    }
+  });
+}
+function pgFlyCoin(from,to){
+  const layer=document.getElementById("pgCoins");
+  const c=pgEl("circle",{cx:from.x,cy:from.y,r:5,fill:"url(#coinGold)",class:"pg-coin",opacity:0});
+  const hl=pgEl("circle",{cx:from.x-1.6,cy:from.y-1.6,r:1.6,fill:"#fff",opacity:0});
+  layer.appendChild(c);layer.appendChild(hl);
+  const dx=to.x-from.x,dy=to.y-from.y;
+  requestAnimationFrame(()=>{c.style.transform=`translate(${dx}px,${dy}px)`;hl.style.transform=c.style.transform;c.setAttribute("opacity",1);hl.setAttribute("opacity",.7);});
+  setTimeout(()=>{c.remove();hl.remove();},1700);
+}
+function pgRound(){
+  pgBuildPlayers();pgArrows();
+  const inG=document.getElementById("pgInArrows");
+  const outG=document.getElementById("pgOutArrows");
+  const bonus=document.getElementById("pgBonus");
+  document.getElementById("pgCoins").innerHTML="";
+  /* 阶段1（0-2s）投入：仅投入箭头可见，分红虚线与增益金币隐藏 */
+  inG.setAttribute("opacity",1);outG.setAttribute("opacity",0);bonus.setAttribute("opacity",0);
+  const coopIdx=pgStrategies.map((s,i)=>s?i:-1).filter(i=>i>=0);
+  coopIdx.forEach((i,k)=>setTimeout(()=>pgFlyCoin(PG_POS[i],PG_POOL),k*250));
+  /* 阶段2（2-3.8s）累积增益：箭头全部擦除，池内金币增多、增益浮现 */
+  setTimeout(()=>{inG.setAttribute("opacity",0);outG.setAttribute("opacity",0);bonus.setAttribute("opacity",1);},2000);
+  /* 阶段3（3.8-5.6s）分红：增益回落，分红虚线返还全部个体 */
+  setTimeout(()=>{bonus.setAttribute("opacity",0);outG.setAttribute("opacity",1);PG_POS.forEach((p,k)=>setTimeout(()=>pgFlyCoin(PG_POOL,p),k*200));},3800);
+  setTimeout(()=>outG.setAttribute("opacity",0),5600);
+}
+function initPG(){if(!document.getElementById("pgPlayers"))return;pgRound();setInterval(pgRound,6000);}
+
+renderMembers();renderJournals();renderKeywords();renderNews();renderViews();initDeco();initCanvas();initPD();initPG();
+fetchLatest();
+</script>
+</body>
+</html>
