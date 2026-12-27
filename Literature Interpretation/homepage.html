@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--c-line);background:#fff;padding:28px 0;margin-
 <footer>
   <div class="wrap foot">
     <div><b>演化博弈与复杂系统课题组</b><br>方向：演化博弈论 · 合作演化 · 网络博弈 · 复杂系统 · 绿色发展应用</div>
-    <div class="note">详细解读页面为独立子网页，上线后将替换各条目按钮的跳转地址。</div>
+    <div class="note"></div>
   </div>
 </footer>
 
@@ -186,14 +186,14 @@ footer{border-top:1px solid var(--c-line);background:#fff;padding:28px 0;margin-
 const LITERATURE = [
   {
     id:"01",
-    title:"The Logic of Animal Conflict",
-    authors:"J. Maynard Smith, G. R. Price",
-    year:"1973", venue:"Nature", vol:"246", issue:"5427", pages:"15–18",
-    doi:"10.1038/246015a0", url:"",
-    tags:["ESS","鹰鸽博弈","演化稳定策略"],
-    detail:"detail-01.html"
+    title:"Group-based reputation dynamics generate tipping points and hysteresis in multiplayer indirect reciprocity",
+    authors:"Wei, M., Wang, X., Lu, J., Liu, L., Jiang, Y., Zheng, H., Tang, S., & Fu, F.",
+    year:"2026", venue:"Nature", vol:"123", issue:"51", pages:"e2627183123",
+    doi:"10.1073/pnas.2627183123", url:"https://doi.org/10.1073/pnas.2627183123",
+    tags:["Reputation","Public Goods", "Social Norms", "Cooperation", "Hysteresis"],
+    detail:"pnas20261215.html"
   },
-  {
+  <!--{
     id:"02",
     title:"The Evolution of Cooperation",
     authors:"R. Axelrod, W. D. Hamilton",
@@ -255,7 +255,7 @@ const LITERATURE = [
     doi:"10.1209/0295-5075/92/38003", url:"",
     tags:["公共物品博弈","奖励","空间博弈"],
     detail:"detail-08.html"
-  }
+  } -->
 ];
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
